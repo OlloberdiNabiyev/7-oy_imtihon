@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <img src="{{food.image.url }}" alt="" style="width: 200px;"> <br>
+    {{ food.name }} <br>
+    {{ food.price }} <br>
+    {{ food.composition }} <br>
+    {{ food.description }} <br>
+    {{ food.created_at }} <br>
+    {% if request.user.is_authenticated %}
+    <form method="post" action="{% url 'add_comment' food.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Yuborish</button>
+    </form>
+    {% endif %}
+    <h1>kommentlar: </h1>
+    {% for comment in comments %}
+        text: {{ comment.text }} <br>
+        ega: {{ comment.user.username }} <br>
+        vaqti: {{ comment.created_at |date:"d.m.Y"}}
+        {% if request.user == comment.user %}
+        <a href="{% url 'update_comment' comment.pk %}">
+            <button>
+                tahrirlash
+            </button>
+        </a>
+        <a href="{% url 'delete_comment' comment.pk %}">
+            <button>
+                ochirish
+            </button>
+        </a>
+        {% endif %}
+        <hr>
+    {% endfor %}
+</body>
+
+</html>
